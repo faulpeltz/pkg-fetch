@@ -1,5 +1,5 @@
 diff --git node/common.gypi node/common.gypi
-index b7d84c3ead..1eec82c594 100644
+index 704eacfc18..ce83204875 100644
 --- node/common.gypi
 +++ node/common.gypi
 @@ -192,7 +192,7 @@
@@ -119,10 +119,10 @@ index 9048655363..ab81c326fc 100644
      } else if (can_consume_code_cache) {
        compile_timer.set_consuming_code_cache();
 diff --git node/deps/v8/src/compiler/wasm-compiler.cc node/deps/v8/src/compiler/wasm-compiler.cc
-index 16f1f1470b..4bfeca49e6 100644
+index bd3dd3b27b..dab870e776 100644
 --- node/deps/v8/src/compiler/wasm-compiler.cc
 +++ node/deps/v8/src/compiler/wasm-compiler.cc
-@@ -8613,12 +8613,13 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
+@@ -8618,12 +8618,13 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
                   '-');
  
    auto compile_with_turboshaft = [&]() {
@@ -141,7 +141,7 @@ index 16f1f1470b..4bfeca49e6 100644
    };
    auto compile_with_turbofan = [&]() {
      //--------------------------------------------------------------------------
-@@ -8774,13 +8775,15 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
+@@ -8779,13 +8780,15 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
        base::VectorOf(name_buffer.get(), kMaxNameLen) + kNamePrefixLen, sig);
  
    auto compile_with_turboshaft = [&]() {
@@ -349,10 +349,10 @@ index 0000000000..a697294fdf
 +  }());
 +}());
 diff --git node/lib/internal/modules/cjs/loader.js node/lib/internal/modules/cjs/loader.js
-index b87f557c16..051fbc140a 100644
+index e70b465db8..265197441d 100644
 --- node/lib/internal/modules/cjs/loader.js
 +++ node/lib/internal/modules/cjs/loader.js
-@@ -252,14 +252,18 @@ function stat(filename) {
+@@ -265,14 +265,18 @@ function stat(filename) {
    // Guard against internal bugs where a non-string filename is passed in by mistake.
    assert(typeof filename === 'string');
  
@@ -410,7 +410,7 @@ index 0f9442ea7a..e30582b3cc 100644
      __proto__: null,
      ...result.data,
 diff --git node/lib/internal/process/pre_execution.js node/lib/internal/process/pre_execution.js
-index 3546544ad0..7a285054a5 100644
+index 8a7362bc09..da898ca626 100644
 --- node/lib/internal/process/pre_execution.js
 +++ node/lib/internal/process/pre_execution.js
 @@ -49,7 +49,11 @@ const {
@@ -425,7 +425,7 @@ index 3546544ad0..7a285054a5 100644
    return prepareExecution({
      expandArgv1,
      initializeModules,
-@@ -266,7 +270,8 @@ function patchProcessObject(expandArgv1) {
+@@ -276,7 +280,8 @@ function patchProcessObject(expandArgv1) {
    let mainEntry;
    // If requested, update process.argv[1] to replace whatever the user provided with the resolved absolute file path of
    // the entry point.
@@ -435,7 +435,7 @@ index 3546544ad0..7a285054a5 100644
      // Expand process.argv[1] into a full path.
      const path = require('path');
      try {
-@@ -748,6 +753,7 @@ function loadPreloadModules() {
+@@ -758,6 +763,7 @@ function loadPreloadModules() {
    // For user code, we preload modules if `-r` is passed
    const preloadModules = getOptionValue('--require');
    if (preloadModules && preloadModules.length > 0) {
